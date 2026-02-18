@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordne setninger med setningsadverb – Norsk A1</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --subjekt: #FFD54F;
+  --subjekt-border: #F9A825;
+  --verb: #81C784;
+  --verb-border: #388E3C;
+  --setnadv: #FFB74D;
+  --setnadv-border: #E65100;
+  --sted: #4DB6AC;
+  --sted-border: #00695C;
+  --tid: #4DD0E1;
+  --tid-border: #00838F;
+  --success: #43A047;
+  --error: #E53935;
+  --bg: #FAFAF5;
+  --dropzone-bg: #F5F0E8;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  padding: 20px;
+  max-width: 750px;
+  margin: 0 auto;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(255,213,79,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(100,181,246,0.08) 0%, transparent 50%);
+}
+
+h1 {
+  font-family: 'Fredoka One', cursive;
+  text-align: center;
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.rules-panel {
+  background: white;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.rules-panel summary {
+  font-weight: 800;
+  cursor: pointer;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.rules-content {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.7;
+}
+
+.example {
+  background: #F5F5F0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin: 6px 0;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.88rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.legend-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.progress-bar {
+  background: #E0E0E0;
+  border-radius: 10px;
+  height: 14px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--success), #66BB6A);
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.exercise-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  margin-bottom: 16px;
+}
+
+.exercise-number {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #AAA;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.dropzone {
+  background: var(--dropzone-bg);
+  border: 3px dashed #CCC;
+  border-radius: 14px;
+  min-height: 64px;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  position: relative;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.dropzone.drag-over { border-color: #999; background: #EDE7D9; }
+
+.dropzone.empty::after {
+  content: "Dra ordene hit i riktig rekkefølge";
+  color: #BBB;
+  font-size: 0.95rem;
+  font-weight: 600;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+  min-height: 48px;
+  padding: 10px;
+  background: #FAFAFA;
+  border-radius: 10px;
+}
+
+.word-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.3s;
+  white-space: nowrap;
+}
+
+.word-chip:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.word-chip:active, .word-chip.dragging { cursor: grabbing; transform: scale(1.06); box-shadow: 0 6px 20px rgba(0,0,0,0.2); z-index: 1000; }
+
+.chip-subjekt { background: var(--subjekt); border: 2px solid var(--subjekt-border); color: #333; }
+.chip-verb { background: var(--verb); border: 2px solid var(--verb-border); color: #1B5E20; }
+.chip-setnadv { background: var(--setnadv); border: 2px solid var(--setnadv-border); color: #4E2700; }
+.chip-sted { background: var(--sted); border: 2px solid var(--sted-border); color: #004D40; }
+.chip-tid { background: var(--tid); border: 2px solid var(--tid-border); color: #006064; }
+.chip-tegn { background: #555; border: 2px solid #333; color: white; font-size: 1.4rem !important; min-width: 38px; justify-content: center; padding: 8px 14px; }
+
+.word-chip.correct { animation: correctPulse 0.4s ease; box-shadow: 0 0 0 3px var(--success), 0 3px 10px rgba(67,160,71,0.3); }
+.word-chip.wrong { animation: wrongShake 0.5s ease; }
+
+@keyframes correctPulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes wrongShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+
+.feedback {
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 14px;
+  transition: all 0.3s;
+}
+
+.feedback.success { background: #E8F5E9; color: var(--success); }
+.feedback.error { background: #FFEBEE; color: var(--error); }
+.feedback.info { background: #E3F2FD; color: #1565C0; }
+
+.buttons { display: flex; gap: 10px; justify-content: center; }
+
+.btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 10px 26px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.btn-check { background: var(--success); color: white; }
+.btn-clear { background: #EEE; color: #555; }
+.btn-clear:hover { background: #DDD; }
+.btn-next { background: #1565C0; color: white; display: none; }
+
+.score-screen {
+  background: white;
+  border-radius: 16px;
+  padding: 40px 28px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  display: none;
+}
+
+.score-screen h2 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: var(--success); margin-bottom: 10px; }
+.score-number { font-size: 3.5rem; font-weight: 900; color: #333; }
+.score-label { color: #888; font-weight: 600; font-size: 1.1rem; margin-bottom: 8px; }
+
+.score-sentences {
+  text-align: left;
+  margin: 20px 0;
+  padding: 16px;
+  background: #F5F5F0;
+  border-radius: 12px;
+}
+
+.score-sentences h3 { font-size: 0.85rem; color: #AAA; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.score-sentence { padding: 4px 0; font-size: 0.95rem; color: #333; }
+.score-sentence .check-icon { color: var(--success); margin-right: 6px; }
+
+.btn-restart {
+  background: var(--success); color: white;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.1rem;
+  padding: 14px 36px; border: none; border-radius: 12px; cursor: pointer; margin-top: 10px;
+  transition: transform 0.15s;
+}
+
+.btn-restart:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.7rem; }
+  .word-chip { padding: 8px 14px; font-size: 0.95rem; }
+  .exercise-card { padding: 18px; }
+}
+</style>
+</head>
+<body>
+
+<h1>🇳🇴 Ordne setninger!</h1>
+<p class="subtitle">Nå med setningsadverb! Dra ordene i riktig rekkefølge.</p>
+
+<details class="rules-panel">
+  <summary>📖 Regler for setningsadverb</summary>
+  <div class="rules-content">
+    Setningsadverb (ikke, ofte, aldri, alltid, sjelden) står i midten av setningen – rett etter det finitte verbet.
+    <div class="example">🧑 Subjekt → 🏃 Verb → ◀️🔴▶️ Setningsadverb → 🗺️📍 Sted → 📅🕐 Tid</div>
+    Når en adverbial står først (inversjon), kommer subjektet etter verbet, og setningsadverbet etter subjektet:
+    <div class="example">📅🕐 Tid → 🏃 Verb → 🧑 Subjekt → ◀️🔴▶️ Setningsadverb → 🗺️📍 Sted</div>
+    To adverbialer kan stå først. Da kommer verbet på plass 3:
+    <div class="example">📅🕐 Tid → 🗺️📍 Sted → 🏃 Verb → 🧑 Subjekt → ◀️🔴▶️ Setningsadverb</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--subjekt)"></div> 🧑 Subjekt</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--verb)"></div> 🏃 Verb</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--setnadv)"></div> ◀️🔴▶️ Setningsadverb (i midten!)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--sted)"></div> 🗺️📍 Sted</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--tid)"></div> 📅🕐 Tid</div>
+    </div>
+  </div>
+</details>
+
+<div class="progress-text" id="progressText">Setning 1 av 10</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+<div id="exerciseArea"></div>
+
+<div class="score-screen" id="scoreScreen">
+  <h2>🎉 Ferdig!</h2>
+  <div class="score-number" id="scoreNumber"></div>
+  <div class="score-label">riktige av 10 setninger</div>
+  <div class="score-sentences" id="scoreSentences"><h3>Dine riktige setninger</h3></div>
+  <button class="btn-restart" onclick="restart()">🔄 Prøv igjen med nye setninger</button>
+</div>
+
+<script>
+// ===== SENTENCES =====
+// All use names/nouns as subjects, all have setningsadverb
+const allSentences = [
+  { subjekt: "jeg", verb: "spiser", setnadv: "ikke", sted: "på skolen", tid: "om morgenen" },
+  { subjekt: "hun", verb: "trener", setnadv: "ofte", sted: "i parken", tid: "om ettermiddagen" },
+  { subjekt: "han", verb: "kommer", setnadv: "alltid", sted: "på skolen", tid: "om morgenen" },
+  { subjekt: "de", verb: "handler", setnadv: "sjelden", sted: "på butikken", tid: "om kvelden" },
+  { subjekt: "vi", verb: "sover", setnadv: "aldri", sted: "i parken", tid: "om ettermiddagen" },
+  { subjekt: "hun", verb: "jobber", setnadv: "ikke", sted: "på sykehuset", tid: "om natten" },
+  { subjekt: "han", verb: "leser", setnadv: "ofte", sted: "hjemme", tid: "om kvelden" },
+  { subjekt: "de", verb: "handler", setnadv: "alltid", sted: "på butikken", tid: "om formiddagen" },
+  { subjekt: "du", verb: "trener", setnadv: "aldri", sted: "hjemme", tid: "om morgenen" },
+  { subjekt: "jeg", verb: "spiser", setnadv: "ofte", sted: "på kafeen", tid: "om formiddagen" },
+  { subjekt: "vi", verb: "sover", setnadv: "alltid", sted: "hjemme", tid: "om ettermiddagen" },
+  { subjekt: "hun", verb: "går", setnadv: "sjelden", sted: "i parken", tid: "om kvelden" },
+  { subjekt: "han", verb: "leser", setnadv: "ofte", sted: "i klasserommet", tid: "om formiddagen" },
+  { subjekt: "de", verb: "jobber", setnadv: "alltid", sted: "i byen", tid: "om morgenen" },
+  { subjekt: "vi", verb: "spiser", setnadv: "ikke", sted: "på skolen", tid: "om formiddagen" },
+  { subjekt: "du", verb: "handler", setnadv: "ofte", sted: "på butikken", tid: "om ettermiddagen" },
+  { subjekt: "jeg", verb: "trener", setnadv: "sjelden", sted: "ute", tid: "om morgenen" },
+  { subjekt: "han", verb: "sover", setnadv: "aldri", sted: "på skolen", tid: "om formiddagen" },
+  { subjekt: "de", verb: "går", setnadv: "ofte", sted: "i parken", tid: "om morgenen" },
+  { subjekt: "jeg", verb: "leser", setnadv: "alltid", sted: "hjemme", tid: "om kvelden" },
+  { subjekt: "hun", verb: "jobber", setnadv: "ikke", sted: "på kafeen", tid: "om natten" },
+  { subjekt: "vi", verb: "handler", setnadv: "aldri", sted: "i byen", tid: "om morgenen" },
+  { subjekt: "du", verb: "spiser", setnadv: "alltid", sted: "hjemme", tid: "om kvelden" },
+  { subjekt: "han", verb: "kommer", setnadv: "sjelden", sted: "på skolen", tid: "om morgenen" },
+  { subjekt: "hun", verb: "trener", setnadv: "ofte", sted: "ute", tid: "om ettermiddagen" },
+  { subjekt: "de", verb: "spiser", setnadv: "alltid", sted: "på kafeen", tid: "klokken 12" },
+  { subjekt: "jeg", verb: "sover", setnadv: "ofte", sted: "hjemme", tid: "om ettermiddagen" },
+  { subjekt: "vi", verb: "leser", setnadv: "alltid", sted: "i parken", tid: "om formiddagen" },
+  { subjekt: "du", verb: "handler", setnadv: "ikke", sted: "på butikken", tid: "om kvelden" },
+  { subjekt: "han", verb: "går", setnadv: "sjelden", sted: "i byen", tid: "om natten" },
+  { subjekt: "jeg", verb: "jobber", setnadv: "alltid", sted: "på sykehuset", tid: "om morgenen" },
+  { subjekt: "hun", verb: "spiser", setnadv: "sjelden", sted: "på kafeen", tid: "om kvelden" },
+  { subjekt: "vi", verb: "trener", setnadv: "ofte", sted: "i parken", tid: "om morgenen" },
+  { subjekt: "de", verb: "leser", setnadv: "ikke", sted: "hjemme", tid: "om formiddagen" },
+  { subjekt: "du", verb: "sover", setnadv: "aldri", sted: "i parken", tid: "om ettermiddagen" },
+  { subjekt: "han", verb: "handler", setnadv: "ofte", sted: "i byen", tid: "om ettermiddagen" },
+  { subjekt: "hun", verb: "kommer", setnadv: "alltid", sted: "hjemme", tid: "om kvelden" },
+  { subjekt: "jeg", verb: "går", setnadv: "ofte", sted: "i byen", tid: "om natten" },
+  { subjekt: "de", verb: "trener", setnadv: "sjelden", sted: "ute", tid: "om morgenen" },
+  { subjekt: "vi", verb: "jobber", setnadv: "ikke", sted: "på skolen", tid: "om formiddagen" },
+  { subjekt: "du", verb: "leser", setnadv: "alltid", sted: "på kafeen", tid: "om ettermiddagen" },
+  { subjekt: "han", verb: "spiser", setnadv: "ikke", sted: "hjemme", tid: "klokken 17" },
+  { subjekt: "hun", verb: "sover", setnadv: "ofte", sted: "hjemme", tid: "om ettermiddagen" },
+  { subjekt: "jeg", verb: "handler", setnadv: "sjelden", sted: "på butikken", tid: "om morgenen" },
+  { subjekt: "de", verb: "kommer", setnadv: "aldri", sted: "på skolen", tid: "om natten" },
+  { subjekt: "vi", verb: "går", setnadv: "alltid", sted: "i parken", tid: "om kvelden" },
+  { subjekt: "du", verb: "jobber", setnadv: "ofte", sted: "i byen", tid: "om morgenen" },
+  { subjekt: "han", verb: "trener", setnadv: "alltid", sted: "ute", tid: "om ettermiddagen" },
+  { subjekt: "hun", verb: "handler", setnadv: "ikke", sted: "i byen", tid: "klokken 23" },
+  { subjekt: "jeg", verb: "kommer", setnadv: "aldri", sted: "på kafeen", tid: "om natten" },
+];
+
+const NUM = 10;
+
+// ===== STATE =====
+let currentSentences = [];
+let currentIndex = 0;
+let correctCount = 0;
+let completedSentences = [];
+
+// ===== VALIDATION =====
+// 5 content words: subjekt(S), verb(V), setnadv(A), sted(St), tid(Ti)
+// Rules:
+//   Subjekt first:       S V A [St Ti | Ti St]
+//   One adv fronted:     Ti/St V S A [remaining adv]
+//   Two adv fronted:     Ti St V S A  |  St Ti V S A
+
+function getValidOrders(p) {
+  const s = p.subjekt, v = p.verb, a = p.setnadv, st = p.sted, ti = p.tid;
+  return [
+    // Subjekt first
+    [s, v, a, st, ti],
+    [s, v, a, ti, st],
+    
+    // Tid fronted (inversjon)
+    [ti, v, s, a, st],
+    
+    // Sted fronted (inversjon)
+    [st, v, s, a, ti],
+    
+    // Two adverbials fronted
+    [ti, st, v, s, a],
+    [st, ti, v, s, a],
+  ];
+}
+
+function checkOrder(placedWords, parts) {
+  const valid = getValidOrders(parts);
+  for (const v of valid) {
+    if (v.length === placedWords.length && v.every((w, i) => w === placedWords[i])) {
+      return { correct: true };
+    }
+  }
+  
+  // Detailed error messages
+  const s = parts.subjekt, verb = parts.verb, adv = parts.setnadv;
+  const first = placedWords[0], second = placedWords[1];
+  const firstIsTimePlace = (first === parts.tid || first === parts.sted);
+  const secondIsTimePlace = (second === parts.tid || second === parts.sted);
+  const twoFronted = firstIsTimePlace && secondIsTimePlace;
+  
+  const verbIdx = placedWords.indexOf(verb);
+  const subjIdx = placedWords.indexOf(s);
+  const advIdx = placedWords.indexOf(adv);
+  
+  if (twoFronted) {
+    if (verbIdx !== 2) return { correct: false, message: "❌ Når to adverbialer står først, må verbet komme på plass 3." };
+    if (subjIdx !== 3) return { correct: false, message: "❌ Subjektet må komme rett etter verbet (inversjon)." };
+    if (advIdx !== 4) return { correct: false, message: "❌ Setningsadverbet må stå etter subjektet." };
+  } else if (firstIsTimePlace) {
+    if (verbIdx !== 1) return { correct: false, message: "❌ Verbet må stå på plass 2!" };
+    if (subjIdx !== 2) return { correct: false, message: "❌ Når en adverbial står først, må subjektet komme rett etter verbet (inversjon)." };
+    if (advIdx !== 3) return { correct: false, message: "❌ Setningsadverbet må stå rett etter subjektet." };
+  } else {
+    if (first !== s) return { correct: false, message: `❌ «${first}» kan ikke stå først her. Prøv subjektet eller en adverbial.` };
+    if (verbIdx !== 1) return { correct: false, message: "❌ Verbet må stå på plass 2!" };
+    if (advIdx !== 2) return { correct: false, message: "❌ Setningsadverbet må stå rett etter verbet." };
+  }
+  
+  return { correct: false, message: "❌ Rekkefølgen er ikke helt riktig. Prøv igjen!" };
+}
+
+// ===== HELPERS =====
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function capitalizeFirst(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+// ===== BUILD EXERCISE =====
+function showExercise() {
+  const area = document.getElementById("exerciseArea");
+  const parts = currentSentences[currentIndex];
+  
+  const chipData = [
+    { word: parts.subjekt, cat: "subjekt", cls: "chip-subjekt" },
+    { word: parts.verb, cat: "verb", cls: "chip-verb" },
+    { word: parts.setnadv, cat: "setnadv", cls: "chip-setnadv" },
+    { word: parts.sted, cat: "sted", cls: "chip-sted" },
+    { word: parts.tid, cat: "tid", cls: "chip-tid" },
+    { word: ".", cat: "tegn", cls: "chip-tegn" },
+  ];
+  
+  const shuffled = [...shuffle(chipData.slice(0, 5)), chipData[5]];
+  
+  area.innerHTML = `
+    <div class="exercise-card">
+      <div class="exercise-number">Setning ${currentIndex + 1} av ${NUM}</div>
+      <div class="dropzone empty" id="dropzone"></div>
+      <div class="word-bank" id="bank"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="buttons">
+        <button class="btn btn-check" id="btnCheck" onclick="check()">✓ Sjekk</button>
+        <button class="btn btn-clear" id="btnClear" onclick="clearDZ()">✕ Tøm</button>
+        <button class="btn btn-next" id="btnNext" onclick="next()">Neste →</button>
+      </div>
+    </div>
+  `;
+  
+  const bank = document.getElementById("bank");
+  shuffled.forEach(cd => {
+    const chip = document.createElement("div");
+    chip.className = `word-chip ${cd.cls}`;
+    chip.textContent = cd.word;
+    chip.draggable = true;
+    chip.dataset.word = cd.word;
+    chip.dataset.category = cd.cat;
+    
+    chip.addEventListener("dragstart", onDragStart);
+    chip.addEventListener("dragend", onDragEnd);
+    chip.addEventListener("touchstart", onTouchStart, { passive: false });
+    chip.addEventListener("touchmove", onTouchMove, { passive: false });
+    chip.addEventListener("touchend", onTouchEnd, { passive: false });
+    chip.addEventListener("click", () => onChipClick(chip));
+    
+    bank.appendChild(chip);
+  });
+  
+  updateProgress();
+}
+
+// ===== CLICK =====
+function onChipClick(chip) {
+  if (chip._wasDragged) { chip._wasDragged = false; return; }
+  const dz = document.getElementById("dropzone");
+  const bank = document.getElementById("bank");
+  if (chip.parentElement === dz) { chip.textContent = chip.dataset.word; bank.appendChild(chip); }
+  else { dz.appendChild(chip); }
+  updateDZ(); clearFB();
+}
+
+// ===== DRAG =====
+let draggedChip = null;
+function onDragStart(e) { draggedChip = e.target; e.target.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain",""); }
+function onDragEnd(e) { e.target.classList.remove("dragging"); draggedChip = null; }
+
+document.addEventListener("dragover", e => {
+  const dz = e.target.closest(".dropzone"), bank = e.target.closest(".word-bank");
+  if (dz || bank) e.preventDefault();
+  if (dz) {
+    dz.classList.add("drag-over");
+    if (draggedChip && draggedChip.parentElement === dz) {
+      const chips = [...dz.querySelectorAll(".word-chip:not(.dragging)")];
+      const after = getDragAfter(chips, e.clientX);
+      if (after) dz.insertBefore(draggedChip, after); else dz.appendChild(draggedChip);
+    }
+  }
+});
+
+document.addEventListener("dragleave", e => { const dz = e.target.closest(".dropzone"); if (dz) dz.classList.remove("drag-over"); });
+
+document.addEventListener("drop", e => {
+  e.preventDefault();
+  const dz = e.target.closest(".dropzone"), bank = e.target.closest(".word-bank");
+  if (dz) dz.classList.remove("drag-over");
+  if (!draggedChip) return;
+  if (dz) { dz.appendChild(draggedChip); draggedChip._wasDragged = true; }
+  else if (bank) { draggedChip.textContent = draggedChip.dataset.word; bank.appendChild(draggedChip); draggedChip._wasDragged = true; }
+  draggedChip.classList.remove("dragging"); updateDZ(); clearFB();
+});
+
+function getDragAfter(chips, x) {
+  let closest = null, off = Infinity;
+  chips.forEach(c => { const b = c.getBoundingClientRect(); const o = x - b.left - b.width/2; if (o < 0 && -o < off) { off = -o; closest = c; } });
+  return closest;
+}
+
+// ===== TOUCH =====
+let touchChip = null, touchClone = null, touchSX, touchSY, hasMoved = false;
+function onTouchStart(e) { const c = e.target.closest('.word-chip'); if (!c) return; touchChip = c; hasMoved = false; touchSX = e.touches[0].clientX; touchSY = e.touches[0].clientY; }
+function onTouchMove(e) {
+  if (!touchChip) return; e.preventDefault();
+  const t = e.touches[0];
+  if (!hasMoved && Math.abs(t.clientX-touchSX)<10 && Math.abs(t.clientY-touchSY)<10) return;
+  hasMoved = true;
+  if (!touchClone) { touchClone = touchChip.cloneNode(true); touchClone.style.cssText = "position:fixed;z-index:9999;pointer-events:none;opacity:0.85;transform:scale(1.1);box-shadow:0 8px 24px rgba(0,0,0,0.25)"; document.body.appendChild(touchClone); touchChip.style.opacity = "0.3"; }
+  touchClone.style.left = (t.clientX - touchClone.offsetWidth/2) + "px";
+  touchClone.style.top = (t.clientY - touchClone.offsetHeight/2) + "px";
+}
+function onTouchEnd(e) {
+  if (!touchChip) return;
+  if (touchClone) { document.body.removeChild(touchClone); touchClone = null; }
+  touchChip.style.opacity = "";
+  if (!hasMoved) { touchChip = null; return; }
+  const t = e.changedTouches[0];
+  const dz = document.getElementById("dropzone"), bank = document.getElementById("bank");
+  const dzR = dz.getBoundingClientRect(), bR = bank.getBoundingClientRect();
+  if (t.clientX>=dzR.left && t.clientX<=dzR.right && t.clientY>=dzR.top && t.clientY<=dzR.bottom) { dz.appendChild(touchChip); touchChip._wasDragged = true; }
+  else if (t.clientX>=bR.left && t.clientX<=bR.right && t.clientY>=bR.top && t.clientY<=bR.bottom) { touchChip.textContent = touchChip.dataset.word; bank.appendChild(touchChip); touchChip._wasDragged = true; }
+  else if (touchChip.parentElement === dz) { touchChip.textContent = touchChip.dataset.word; bank.appendChild(touchChip); touchChip._wasDragged = true; }
+  updateDZ(); clearFB(); touchChip = null;
+}
+
+// ===== HELPERS =====
+function updateDZ() {
+  const dz = document.getElementById("dropzone"); if (!dz) return;
+  const chips = [...dz.querySelectorAll(".word-chip")];
+  dz.classList.toggle("empty", chips.length === 0);
+  chips.forEach(c => { c.textContent = c.dataset.word; });
+  if (chips.length > 0 && chips[0].dataset.category !== "tegn") {
+    chips[0].textContent = capitalizeFirst(chips[0].dataset.word);
+  }
+}
+
+function clearFB() {
+  const fb = document.getElementById("feedback"); if (fb) { fb.textContent = ""; fb.className = "feedback"; }
+  const dz = document.getElementById("dropzone"); if (dz) dz.querySelectorAll(".word-chip").forEach(c => c.classList.remove("correct","wrong"));
+}
+
+function clearDZ() {
+  const dz = document.getElementById("dropzone"), bank = document.getElementById("bank");
+  [...dz.querySelectorAll(".word-chip")].forEach(c => { c.classList.remove("correct","wrong"); c.textContent = c.dataset.word; bank.appendChild(c); });
+  updateDZ(); clearFB();
+}
+
+// ===== CHECK =====
+function check() {
+  const dz = document.getElementById("dropzone");
+  const fb = document.getElementById("feedback");
+  const chips = [...dz.querySelectorAll(".word-chip")];
+  
+  if (chips.length < 6) { fb.textContent = "Dra alle ordene + punktum til setningsfeltet."; fb.className = "feedback info"; return; }
+  
+  if (chips[chips.length-1].dataset.category !== "tegn") {
+    fb.textContent = "❌ Punktum må stå til slutt!"; fb.className = "feedback error";
+    chips.forEach(c => c.classList.add("wrong")); setTimeout(() => chips.forEach(c => c.classList.remove("wrong")), 600); return;
+  }
+  
+  const contentWords = chips.slice(0,-1).map(c => c.dataset.word);
+  const parts = currentSentences[currentIndex];
+  const result = checkOrder(contentWords, parts);
+  
+  if (result.correct) {
+    fb.textContent = "✅ Riktig! Bra jobba! 🎉"; fb.className = "feedback success";
+    chips.forEach(c => c.classList.add("correct"));
+    correctCount++;
+    const dw = [...contentWords]; dw[0] = capitalizeFirst(dw[0]);
+    completedSentences.push(dw.join(" ") + ".");
+    document.getElementById("btnCheck").style.display = "none";
+    document.getElementById("btnClear").style.display = "none";
+    document.getElementById("btnNext").style.display = "inline-block";
+    chips.forEach(c => { c.draggable = false; c.style.cursor = "default"; c.replaceWith(c.cloneNode(true)); });
+  } else {
+    fb.textContent = result.message; fb.className = "feedback error";
+    chips.forEach(c => c.classList.add("wrong")); setTimeout(() => chips.forEach(c => c.classList.remove("wrong")), 600);
+  }
+}
+
+// ===== NEXT / PROGRESS / SCORE =====
+function next() { currentIndex++; if (currentIndex >= NUM) showScore(); else showExercise(); }
+
+function updateProgress() {
+  document.getElementById("progressText").textContent = `Setning ${currentIndex + 1} av ${NUM}`;
+  document.getElementById("progressFill").style.width = `${(currentIndex / NUM) * 100}%`;
+}
+
+function showScore() {
+  document.getElementById("exerciseArea").innerHTML = "";
+  document.getElementById("progressFill").style.width = "100%";
+  document.getElementById("progressText").textContent = `${NUM} av ${NUM} fullført`;
+  const screen = document.getElementById("scoreScreen");
+  screen.style.display = "block";
+  document.getElementById("scoreNumber").textContent = `${correctCount} / ${NUM}`;
+  const cont = document.getElementById("scoreSentences");
+  cont.innerHTML = "<h3>Dine riktige setninger</h3>";
+  completedSentences.forEach(s => { const d = document.createElement("div"); d.className = "score-sentence"; d.innerHTML = `<span class="check-icon">✓</span> ${s}`; cont.appendChild(d); });
+  screen.scrollIntoView({ behavior: "smooth" });
+}
+
+function restart() {
+  currentIndex = 0; correctCount = 0; completedSentences = [];
+  document.getElementById("scoreScreen").style.display = "none";
+  currentSentences = shuffle(allSentences).slice(0, NUM);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(showExercise, 300);
+}
+
+// ===== INIT =====
+currentSentences = shuffle(allSentences).slice(0, NUM);
+showExercise();
+</script>
+
+</body>
+</html>
